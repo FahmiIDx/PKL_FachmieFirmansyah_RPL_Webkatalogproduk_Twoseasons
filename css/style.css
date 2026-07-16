@@ -1,0 +1,153 @@
+/* Mengatasi lompatan layout */
+html { scroll-behavior: smooth; }
+
+/* Tipografi Hierarchy (Sesuai Spesifikasi) */
+.text-hero { font-size: clamp(40px, 5vw, 64px); }
+.text-section { font-size: clamp(32px, 4vw, 40px); }
+.text-card { font-size: 22px; }
+.text-body { font-size: 16px; }
+.text-small { font-size: 14px; }
+
+/* Glassmorphism System */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+.dark .glass-nav {
+    background: rgba(11, 15, 18, 0.7);
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(16px);
+}
+.dark .glass-panel {
+    background: rgba(255, 255, 255, 0.03); /* rgba(255,255,255,0.08) untuk hover */
+}
+
+/* Chips Filter Style Premium */
+.filter-chip {
+    padding: 10px 24px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.dark .filter-chip {
+    color: #C8C8C8;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.filter-chip:hover { color: #000; border-color: rgba(0, 0, 0, 0.3); }
+.dark .filter-chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+
+.filter-chip.active, .dark .filter-chip.active {
+    background: #A3FF12;
+    color: #000;
+    border-color: #A3FF12;
+    box-shadow: 0 0 15px rgba(163, 255, 18, 0.4);
+}
+
+/* Product Card - Micro Interactions */
+.product-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+}
+.dark .product-card:hover {
+    box-shadow: 0 20px 40px -10px rgba(163, 255, 18, 0.05);
+}
+.product-card:hover .card-border-glow {
+    border-color: rgba(163, 255, 18, 0.5);
+}
+
+/* Animasi */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+.animate-fade-scale {
+    animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Logo Pulse Glow Animation */
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(163, 255, 18, 0.4)); opacity: 0.9; }
+    50% { transform: scale(1.05); filter: drop-shadow(0 0 35px rgba(163, 255, 18, 0.85)); opacity: 1; }
+}
+.animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Game Start Button Hover Glint */
+.game-btn {
+    position: relative;
+    overflow: hidden;
+}
+.game-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: all 0.6s ease;
+}
+.game-btn:hover::after {
+    left: 100%;
+}
+
+.text-shadow-neon {
+    text-shadow: 0 0 15px rgba(163, 255, 18, 0.5);
+}
+
+/* Toast Animasi dengan Progress */
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.9); }
+}
+@keyframes progressShrink {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+.toast-slide { animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.toast-fade-out { animation: fadeOut 0.3s ease forwards; }
+.toast-progress { animation: progressShrink 3s linear forwards; }
+
+/* Scrollbar & Utilities */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb { background: #333; }
+::-webkit-scrollbar-thumb:hover { background: #A3FF12; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* Size Selector Button Active State */
+.size-btn.active {
+    border-color: #A3FF12;
+    background: rgba(163, 255, 18, 0.1);
+    color: #A3FF12 !important;
+}
+
+section {
+    scroll-margin-top: 100px;
+}

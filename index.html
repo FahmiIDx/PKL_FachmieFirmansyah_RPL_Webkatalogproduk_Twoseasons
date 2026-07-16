@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TWOSEASONS | Premium Sportswear</title>
+    
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#A3FF12',
+                            hover: '#8BEB00',
+                        },
+                        dark: {
+                            DEFAULT: '#0B0F12',
+                            bg1: '#090909',
+                            bg2: '#111827'
+                        },
+                        light: {
+                            bg1: '#F8F9FB',
+                            bg2: '#FFFFFF'
+                        },
+                        danger: '#FF5C5C',
+                        success: '#29D17F',
+                        warning: '#FFC857',
+                        card: 'rgba(255,255,255,0.08)',
+                        border: 'rgba(255,255,255,0.12)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-b from-light-bg1 to-light-bg2 dark:from-dark-bg1 dark:to-dark-bg2 text-gray-900 dark:text-white font-sans flex flex-col min-h-screen antialiased transition-colors duration-300">
+
+    <!-- GAME-STYLE GLOBAL LOADER SCREEN -->
+    <div id="global-loader" class="fixed inset-0 bg-[#0B0F12] z-[999] flex flex-col items-center justify-center transition-all duration-500">
+        <div class="relative flex flex-col items-center">
+            <img class="h-16 w-auto filter brightness-200 animate-pulse-glow mb-6" src="assets/logo-twoseasons.png" alt="Logo Twoseasons" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50?text=TWOSEASONS';">
+            <div class="w-48 h-1 bg-white/10 rounded-full overflow-hidden relative">
+                <div id="loader-progress" class="absolute left-0 top-0 h-full bg-brand w-0 transition-all duration-1000 ease-out"></div>
+            </div>
+            <span class="text-[10px] text-gray-500 mt-3 tracking-[0.2em] uppercase font-bold">Loading Experience...</span>
+        </div>
+    </div>
+
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-brand/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full transition-all duration-300">
+        <div class="glass-nav rounded-2xl px-6 py-3 flex justify-between items-center border border-gray-200 dark:border-border shadow-lg">
+            <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="switchView('menu')">
+                <img class="h-8 w-auto filter dark:brightness-200" src="assets/logo-twoseasons.png" alt="Logo Twoseasons" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50?text=TWOSEASONS';">
+            </div>
+            
+            <div class="hidden md:flex space-x-1 border border-gray-200 dark:border-border rounded-full p-1 bg-white/50 dark:bg-black/20">
+                <a href="#" data-view="menu" class="nav-link text-brand dark:text-brand font-extrabold px-4 py-2 rounded-full transition-colors text-sm">Beranda</a>
+                <a href="#" data-view="produk" class="nav-link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white font-medium px-4 py-2 rounded-full transition-colors text-sm">Produk</a>
+                <a href="#" data-view="tentang" class="nav-link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white font-medium px-4 py-2 rounded-full transition-colors text-sm">Tentang Kami</a>
+                <a href="#" data-view="kontak" class="nav-link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white font-medium px-4 py-2 rounded-full transition-colors text-sm">Hubungi Kami</a>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <button id="theme-toggle" class="p-2 w-10 h-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+                <button class="p-2 w-10 h-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors relative" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-brand text-black font-bold text-[10px] rounded-full h-4 w-4 flex items-center justify-center transform scale-0 transition-transform">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 w-full relative z-10">
+        
+        <!-- ================= VIEW 1: MAIN MENU (BERANDA) ================= -->
+        <div id="view-menu" class="view-section py-8 flex flex-col items-center justify-center min-h-[65vh] text-center">
+            <div class="glass-panel border border-gray-200 dark:border-border rounded-[2.5rem] p-10 md:p-14 max-w-3xl w-full relative overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 bg-brand/5 blur-[80px] rounded-full pointer-events-none"></div>
+                <img class="h-28 w-auto mx-auto filter dark:brightness-200 mb-6 drop-shadow-[0_0_20px_rgba(163,255,18,0.3)] animate-float" src="assets/logo-twoseasons.png" alt="Logo Twoseasons" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50?text=TWOSEASONS';">
+                
+                <h1 class="text-hero font-extrabold tracking-wider leading-none mb-3 text-gray-900 dark:text-white uppercase">
+                    TWO<span class="text-brand text-shadow-neon">SEASONS</span>
+                </h1>
+                <p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm tracking-[0.25em] uppercase mb-12 font-bold">Premium Custom Apparel Engine</p>
+                
+                <div class="flex flex-col gap-4 max-w-md mx-auto">
+                    <button onclick="switchView('produk')" class="game-btn w-full bg-brand hover:bg-brand-hover text-black font-black py-4 px-8 rounded-xl shadow-[0_0_25px_rgba(163,255,18,0.5)] transition-all transform hover:-translate-y-1 active:translate-y-0 text-sm tracking-[0.15em] uppercase">
+                        <i class="fas fa-play mr-2"></i> Start Experience
+                    </button>
+                    <button onclick="switchView('tentang')" class="game-btn w-full bg-white/5 hover:bg-white/10 dark:bg-white/5 dark:hover:bg-white/10 text-gray-900 dark:text-white border border-gray-200 dark:border-border font-extrabold py-3.5 px-8 rounded-xl transition-all text-sm tracking-[0.15em] uppercase">
+                        <i class="fas fa-info-circle mr-2"></i> About Twoseasons
+                    </button>
+                    <button onclick="switchView('kontak')" class="game-btn w-full bg-white/5 hover:bg-white/10 dark:bg-white/5 dark:hover:bg-white/10 text-gray-900 dark:text-white border border-gray-200 dark:border-border font-extrabold py-3.5 px-8 rounded-xl transition-all text-sm tracking-[0.15em] uppercase">
+                        <i class="fas fa-envelope mr-2"></i> Contact Us
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 2: PRODUK / KATALOG (HIDDEN BY DEFAULT) ================= -->
+        <div id="view-produk" class="view-section hidden animate-fade-scale">
+            <!-- Hero Promo Banner -->
+            <div class="glass-panel border border-gray-200 dark:border-border rounded-3xl p-8 md:p-12 mb-16 flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
+                <div class="md:w-1/2 z-10 relative">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand/20 text-green-700 dark:text-brand rounded-full text-sm font-semibold mb-6 border border-brand/30">
+                        <span class="w-2 h-2 rounded-full bg-green-600 dark:bg-brand animate-pulse"></span>
+                        Koleksi Musim Baru
+                    </div>
+                    <h1 class="text-hero font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white mb-4">
+                        Elevate Your <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-brand">Performance.</span>
+                    </h1>
+                    <p class="text-body text-gray-600 dark:text-gray-300 mb-8 max-w-md leading-relaxed">
+                        Pakaian olahraga premium dengan material berteknologi tinggi. Didesain untuk kenyamanan maksimal dan performa tanpa batas.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <button onclick="document.getElementById('katalog').scrollIntoView({behavior: 'smooth'})" class="bg-brand hover:bg-brand-hover text-black font-bold py-4 px-8 rounded-xl shadow-[0_0_20px_rgba(163,255,18,0.4)] transition-all transform hover:-translate-y-1 active:translate-y-0">
+                            Belanja Sekarang <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400 font-medium">
+                        <div class="flex items-center gap-1 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <span>⭐ 1500+ Pelanggan</span>
+                        <span><i class="fas fa-truck text-brand"></i> Fast Delivery</span>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 mt-12 md:mt-0 relative flex justify-center z-10 h-64 md:h-96 w-full">
+                    <div class="absolute inset-0 bg-brand/30 blur-[80px] rounded-full"></div>
+                    <img src="assets/Jersey Brazil/Jersey-Depan.png" class="absolute h-full object-contain animate-float drop-shadow-2xl z-20" alt="Hero Jersey" onerror="this.style.display='none'">
+                </div>
+            </div>
+
+            <!-- Katalog Filter & Grid -->
+            <div id="katalog" class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-10 gap-6">
+                <h2 class="text-section font-bold tracking-tight text-gray-900 dark:text-white">Katalog</h2>
+                
+                <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-48">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="search-input" placeholder="Cari..." class="w-full bg-white dark:bg-black/20 border border-gray-200 dark:border-border text-gray-900 dark:text-white rounded-xl py-2.5 pl-10 pr-4 focus:outline-none focus:border-brand transition-colors text-sm">
+                        </div>
+                        <div class="relative">
+                            <select id="sort-select" class="bg-white dark:bg-black/20 border border-gray-200 dark:border-border text-gray-900 dark:text-white rounded-xl py-2.5 pl-4 pr-10 focus:outline-none focus:border-brand transition-colors text-sm cursor-pointer appearance-none">
+                                <option value="terbaru">Terbaru</option>
+                                <option value="termurah">Termurah</option>
+                                <option value="tertinggi">Tertinggi</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none text-xs"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-hide" id="category-filters">
+                        <button class="filter-chip active" data-filter="semua">Semua</button>
+                        <button class="filter-chip" data-filter="kaos">Kaos</button>
+                        <button class="filter-chip" data-filter="jersey">Jersey</button>
+                        <button class="filter-chip" data-filter="jaket">Jaket</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid"></div>
+        </div>
+        
+        <!-- ================= VIEW 3: TENTANG KAMI (HIDDEN BY DEFAULT) ================= -->
+        <div id="view-tentang" class="view-section hidden animate-fade-scale">
+            <section id="tentang-kami" class="py-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-brand mb-8 tracking-wider uppercase">Tentang Kami</h2>
+                    <div class="max-w-4xl mx-auto text-gray-600 dark:text-gray-300 text-left space-y-4 leading-relaxed text-sm md:text-base">
+                        <p>Two Seasons merupakan perusahaan yang bergerak di bidang jasa pembuatan Kaos dan Jersey Custom. Perusahaan ini didirikan pada tahun 2018. Two Seasons telah menjadi salah satu perusahaan terkemuka di industri ini.</p>
+                        <p>Sejak awal berdirinya, Two Seasons telah berkomitmen untuk memberikan layanan terbaik kepada pelanggan dengan menghasilkan produk-produk berkualitas tinggi yang sesuai dengan kebutuhan dan preferensi mereka.</p>
+                        <p>Dalam beberapa tahun terakhir, perusahaan ini berhasil membangun reputasi yang kuat dalam industri ini dan mendapatkan kepercayaan pelanggan yang luas. Usaha ini awalnya dimulai dengan usaha maklon atau jasa yang pengerjaan produknya dilakukan oleh pihak lain.</p>
+                        <p>Setelah konsisten usaha maklon, akhirnya kami terus berhasil berkembang, hingga akhirnya kami berhasil memiliki mesin sendiri dan melakukan kontrak tempat di Jln. Terusan Bubat No. 301 dan memiliki 20 karyawan.</p>
+                        <p>Kemudian dengan konsistensi yang kami lakukan pada tahun 2020 hingga saat ini, kami mampu memiliki tempat produksi sendiri dan memiliki 70 karyawan. Hingga saat ini, dengan kualitas produk yang kami hasilkan dan pelayanan yang kami berikan pada pelanggan, kami bahkan mampu menghasilkan 15 Ribu pieces baju perbulannya.</p>
+                        <p>Meskipun awalnya Two Seasons lebih fokus pada produksi jersey olahraga, kami saat ini mampu memproduksi berbagai macam jenis baju seperti kemeja, baju koko, jaket, rompi, baju anak-anak bahkan sarung bantal.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto mt-16">
+                    <div class="bg-white dark:bg-card border border-gray-200 dark:border-border p-8 rounded-3xl shadow-sm">
+                        <h3 class="text-2xl font-bold text-brand mb-6">Misi Kami</h3>
+                        <ol class="list-decimal list-outside ml-4 text-gray-600 dark:text-gray-300 space-y-3 text-sm">
+                            <li>Kami berkomitmen untuk menyediakan jersey berkualitas tinggi dengan menggunakan bahan terbaik dan teknologi produksi yang canggih. Kami ingin memastikan bahwa setiap jersey yang kami hasilkan memberikan kenyamanan, daya tahan, dan performa terbaik kepada pelanggan kami.</li>
+                            <li>Kami terus menerus menciptakan desain jersey yang unik dan inovatif untuk memenuhi kebutuhan dan tren terbaru di dunia olahraga. Kami ingin memberikan pengalaman berbeda kepada pelanggan kami dengan desain yang menarik, kreatif, dan memikat.</li>
+                            <li>Pelanggan adalah aset berharga bagi kami. Kami berkomitmen untuk memberikan layanan pelanggan yang ramah, responsif, dan profesional. Kami mendengarkan kebutuhan pelanggan kami dan berusaha memberikan solusi terbaik serta pengalaman belanja yang menyenangkan.</li>
+                            <li>Kami mengutamakan integritas, kejujuran, dan etika bisnis dalam setiap langkah yang kami ambil. Kami memastikan bahwa setiap produk yang kami hasilkan memenuhi standar kualitas yang tinggi dan proses produksi yang adil dan berkelanjutan.</li>
+                            <li>Kami percaya dalam kekuatan kolaborasi dan pertumbuhan bersama. Kami berupaya untuk menjalin kemitraan yang saling menguntungkan dengan mitra bisnis dan pemasok kami, serta menciptakan lingkungan kerja yang mendukung pertumbuhan, pengembangan, dan kreativitas para karyawan kami.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-white dark:bg-card border border-gray-200 dark:border-border p-8 rounded-3xl shadow-sm">
+                        <h3 class="text-2xl font-bold text-brand mb-6">Visi Kami</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                            Menjadi perusahaan terkemuka di bidang jersey yang menginspirasi dan memenuhi kebutuhan pelanggan dengan produk berkualitas tinggi, desain inovatif, dan layanan pelanggan yang unggul.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= VIEW 4: HUBUNGI KAMI (HIDDEN BY DEFAULT) ================= -->
+        <div id="view-kontak" class="view-section hidden animate-fade-scale">
+            <section id="kontak-kami" class="py-4">
+                <!-- Google Maps -->
+                <div class="w-full h-80 bg-gray-200 dark:bg-card rounded-3xl overflow-hidden mb-12 border border-gray-200 dark:border-border relative">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.334005086036!2d107.650748576043!3d-6.970503693029676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e9b5d9b5bc91%3A0x9bb4651ec4a249d7!2sJasa%20Pembuatan%20Kaos%20dan%20Jersey%20Custom!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0; filter: contrast(1.1) brightness(0.9);" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Info Kontak -->
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-brand font-bold mb-2 uppercase text-sm tracking-wider">Email Kami</h4>
+                            <p class="text-gray-600 dark:text-gray-300">admin@twoseasonsapparel.com</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="text-brand font-bold mb-2 uppercase text-sm tracking-wider">Whatsapp</h4>
+                                <p class="text-gray-600 dark:text-gray-300 font-bold">0881022802424</p>
+                            </div>
+                            <div>
+                                <h4 class="text-brand font-bold mb-2 uppercase text-sm tracking-wider">Jam Kerja</h4>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                    Rabu: 09.00 WIB - Tutup: 17.00 WIB<br>
+                                    Sabtu & Minggu: 15.00 WIB Tutup
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Tombol Admin Online -->
+                        <a href="https://wa.me/62881022802424" target="_blank" class="inline-flex items-center gap-4 bg-[#25D366] text-white px-6 py-3 rounded-xl hover:bg-[#1ebe57] transition-colors shadow-lg w-full sm:w-auto">
+                            <i class="fab fa-whatsapp text-3xl"></i>
+                            <div class="text-left text-sm leading-tight">
+                                <span class="font-bold block">Admin Online</span>
+                                <span>Butuh bantuan? Jangan ragu hubungi kami</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Formulir -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand mb-4 uppercase">Hubungi Kami</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Punya pertanyaan atau butuh bantuan? Jangan ragu untuk menghubungi kami dengan mengisi formulir kontak di bawah ini. Kami akan menghubungi Anda kembali sesegera mungkin.</p>
+                        
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="text" placeholder="Nama Anda" class="w-full bg-white dark:bg-black/20 border border-gray-200 dark:border-border text-gray-900 dark:text-white rounded-xl py-3 px-4 focus:outline-none focus:border-brand transition-colors text-sm">
+                                <input type="email" placeholder="Email Anda" class="w-full bg-white dark:bg-black/20 border border-gray-200 dark:border-border text-gray-900 dark:text-white rounded-xl py-3 px-4 focus:outline-none focus:border-brand transition-colors text-sm">
+                            </div>
+                            <textarea rows="4" placeholder="Pesan Anda" class="w-full bg-white dark:bg-black/20 border border-gray-200 dark:border-border text-gray-900 dark:text-white rounded-xl py-3 px-4 focus:outline-none focus:border-brand transition-colors text-sm resize-none"></textarea>
+                            <button type="button" class="bg-brand text-black font-bold py-3 px-8 rounded-xl hover:bg-brand-hover transition-colors shadow-lg shadow-brand/20">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-200 dark:border-border bg-white dark:bg-dark pt-16 pb-6 mt-auto relative z-10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+                <!-- Kolom 1: Profil -->
+                <div class="lg:col-span-1">
+                    <h4 class="text-brand font-bold mb-6 uppercase tracking-wider text-sm">TWOSEASONS</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">
+                        <strong class="text-gray-900 dark:text-white">Office:</strong> Komp, Jl. GBA 2, Cipagalo, Kec. Bojongsoang, Kabupaten Bandung, Jawa Barat 40286
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">
+                        <strong class="text-gray-900 dark:text-white">Mail:</strong> admin@twoseasonsapparel.com
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/2seasonsapparel/" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Twoseasons Apparel -->
+                <div>
+                    <h4 class="text-brand font-bold mb-6 uppercase tracking-wider text-sm">TWOSEASONS APPAREL</h4>
+                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                        <li><a href="#" onclick="switchView('menu')" class="hover:text-brand transition-colors">Beranda</a></li>
+                        <li><a href="#" onclick="switchView('tentang')" class="hover:text-brand transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" onclick="switchView('kontak')" class="hover:text-brand transition-colors">Hubungi Kami</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors">Bantuan</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Informasi -->
+                <div>
+                    <h4 class="text-brand font-bold mb-6 uppercase tracking-wider text-sm">INFORMASI</h4>
+                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-brand transition-colors">Artikel</a></li>
+                        <li><a href="#" onclick="switchView('produk')" class="hover:text-brand transition-colors">Produk</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors">Testimoni</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors">Cara Order</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors">Kebijakan Pengembalian</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Informasi Kontak -->
+                <div>
+                    <h4 class="text-brand font-bold mb-6 uppercase tracking-wider text-sm">INFORMASI KONTAK</h4>
+                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                        <li><a href="https://wa.me/62881022802424" target="_blank" class="hover:text-brand transition-colors">Whatsapp Kami</a></li>
+                        <li><a href="mailto:admin@twoseasonsapparel.com" class="hover:text-brand transition-colors">Email Kami</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 5: Buletin -->
+                <div class="lg:col-span-1">
+                    <h4 class="text-brand font-bold mb-6 uppercase tracking-wider text-sm">BULETIN</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs mb-4 leading-relaxed">
+                        Dapatkan informasi seputar update terbaru dari produk kami dengan berlangganan melalui form dibawah ini:
+                    </p>
+                    <div class="flex items-end border-b border-gray-300 dark:border-gray-600 pb-2">
+                        <input type="email" placeholder="Masukan Email Kamu" class="bg-transparent border-none outline-none text-sm text-gray-900 dark:text-white w-full placeholder-gray-500">
+                        <button type="button" class="text-xs font-bold text-gray-900 dark:text-white hover:text-brand transition-colors whitespace-nowrap">BERLANGGANAN</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-gray-200 dark:border-border pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-600 dark:text-gray-500">
+                    Copyright © 2026 Twoseasons Apparel — All Rights Reserved.
+                </p>
+                <div class="flex items-center gap-3 opacity-60 grayscale hover:grayscale-0 transition-all">
+                    <span class="text-xs font-bold font-serif">VISA</span>
+                    <span class="text-xs font-bold">DISCOVER</span>
+                    <span class="text-xs font-bold italic text-blue-600">PayPal</span>
+                    <span class="text-xs font-bold">vindicia</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed top-24 right-4 z-[70] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div id="quick-view-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md opacity-0 transition-opacity duration-300" id="modal-backdrop"></div>
+        <div class="bg-white dark:bg-dark border border-gray-200 dark:border-border w-full max-w-4xl rounded-[2rem] shadow-2xl relative z-10 transform scale-95 opacity-0 transition-all duration-300 overflow-hidden flex flex-col md:flex-row max-h-[90vh]" id="modal-content">
+            <button id="close-modal" class="absolute top-4 right-4 p-3 bg-gray-100 dark:bg-card rounded-full hover:bg-gray-200 dark:hover:bg-white/20 transition-colors z-20">
+                <i class="fas fa-times text-gray-600 dark:text-gray-300"></i>
+            </button>
+            
+            <div class="w-full md:w-1/2 bg-gray-50 dark:bg-card p-12 flex items-center justify-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full blur-3xl scale-150 pointer-events-none"></div>
+                <img id="modal-img" src="" class="w-full h-full object-contain drop-shadow-2xl z-10 transform group-hover:scale-110 transition-transform duration-500" alt="Product">
+            </div>
+            
+            <div class="w-full md:w-1/2 p-8 md:p-10 flex flex-col overflow-y-auto">
+                <span id="modal-badge" class="inline-block px-3 py-1 bg-brand/20 text-brand text-xs font-bold rounded-full mb-4 w-max uppercase tracking-wider border border-brand/30"></span>
+                <h3 class="text-section font-bold text-gray-900 dark:text-white mb-2 leading-none" id="modal-title">Nama Produk</h3>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="text-warning text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <span class="text-gray-500 text-sm">(4.8 Rating)</span>
+                </div>
+                <p class="text-[32px] font-extrabold text-brand mb-6" id="modal-price">Rp 0</p>
+                <p class="text-body text-gray-600 dark:text-gray-400 mb-8 border-b border-gray-200 dark:border-border pb-6">
+                    Didesain dengan material premium yang breathable dan nyaman. Fitting sempurna untuk mendukung pergerakan aktif.
+                </p>
+
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm font-semibold text-gray-900 dark:text-white">Pilih Ukuran</span>
+                    </div>
+                    <div class="flex gap-3" id="size-selector">
+                        <button class="size-btn w-12 h-12 rounded-xl border border-gray-300 dark:border-border flex items-center justify-center font-medium hover:border-brand transition-colors active text-gray-900 dark:text-white">S</button>
+                        <button class="size-btn w-12 h-12 rounded-xl border border-gray-300 dark:border-border flex items-center justify-center font-medium hover:border-brand transition-colors text-gray-900 dark:text-white">M</button>
+                        <button class="size-btn w-12 h-12 rounded-xl border border-gray-300 dark:border-border flex items-center justify-center font-medium hover:border-brand transition-colors text-gray-900 dark:text-white">L</button>
+                        <button class="size-btn w-12 h-12 rounded-xl border border-gray-300 dark:border-border flex items-center justify-center font-medium hover:border-brand transition-colors text-gray-900 dark:text-white">XL</button>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mt-auto">
+                    <button id="modal-add-cart" class="flex-1 py-4 bg-gray-900 dark:bg-white text-white dark:text-black font-bold rounded-xl hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors flex justify-center items-center gap-2 transform active:scale-95 duration-150 shadow-xl">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="p-4 rounded-xl border border-gray-300 dark:border-border hover:text-danger hover:border-danger transition-colors text-gray-500">
+                        <i class="fas fa-heart text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white dark:bg-dark border-l border-gray-200 dark:border-border z-[100] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-gray-200 dark:border-border flex justify-between items-center bg-gray-50 dark:bg-black/20">
+            <h2 class="text-card font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-shopping-bag text-brand"></i> Keranjang
+            </h2>
+            <button id="close-cart" class="p-2 text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div class="flex-grow p-6 overflow-y-auto flex flex-col gap-4" id="cart-items"></div>
+
+        <div class="p-6 border-t border-gray-200 dark:border-border bg-gray-50 dark:bg-black/40">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-600 dark:text-gray-400">Total Pembayaran</span>
+                <span id="cart-total" class="text-2xl font-extrabold text-gray-900 dark:text-white">Rp 0</span>
+            </div>
+            <button id="checkout-btn" class="w-full py-4 bg-brand text-black font-bold rounded-xl hover:bg-brand-hover transition-colors flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(163,255,18,0.3)] transform active:scale-95 duration-150">
+                <i class="fab fa-whatsapp text-lg"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
