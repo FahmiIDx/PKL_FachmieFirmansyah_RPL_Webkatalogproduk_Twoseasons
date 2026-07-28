@@ -1,10 +1,17 @@
-// Konfigurasi Tema Warna Tailwind
+// Konfigurasi Tema Tailwind CSS - Twoseasons Apparel Bandung
 tailwind.config = {
+    darkMode: 'class',
     theme: {
         extend: {
+            fontFamily: {
+                sans: ['Plus Jakarta Sans', 'sans-serif']
+            },
             colors: {
-                brand: '#A3FF12', // Disinkronkan dengan warna lime green logo Twoseasons
-                accent: '#8BEB00'  // Warna aksen hover hijau pekat
+                brand: {
+                    DEFAULT: '#047857', // Emerald Green 700 - Tinggi kontras pada Light Mode
+                    hover: '#065f46',
+                    accent: '#a3ff12'  // Lime Accent
+                }
             }
         }
     }

@@ -1,54 +1,95 @@
+/**
+ * TWOSEASONS APPAREL BANDUNG - MAIN JAVASCRIPT ENGINE
+ * Penyesuaian Tugas 4 & Evaluasi Pembimbing: Light Mode, Bahasa Konsisten, Kartu Produk Interaktif, WhatsApp Checkout
+ */
+
 document.addEventListener("DOMContentLoaded", () => {
     
-    // --- 1. DARK/LIGHT THEME LOGIC ---
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    const htmlElement = document.documentElement;
-
-    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        htmlElement.classList.add('dark');
-        themeIcon.classList.replace('fa-moon', 'fa-sun');
-    } else {
-        htmlElement.classList.remove('dark');
-        themeIcon.classList.replace('fa-sun', 'fa-moon');
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-        htmlElement.classList.toggle('dark');
-        if (htmlElement.classList.contains('dark')) {
-            localStorage.setItem('theme', 'dark');
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-        } else {
-            localStorage.setItem('theme', 'light');
-            themeIcon.classList.replace('fa-sun', 'fa-moon');
-        }
-    });
-
-    // --- 2. SCROLL NAVBAR EFFECT ---
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 20) {
-            navbar.classList.add('py-2');
-            navbar.classList.remove('py-3');
-        } else {
-            navbar.classList.add('py-3');
-            navbar.classList.remove('py-2');
-        }
-    });
-
-    // --- 3. DATA PRODUK (Gambar Asli dipertahankan) ---
+    // --- 1. DATA PRODUK UTAMA (Menggunakan Asset Folder Asli) ---
     const products = [
-        { id: 1, name: "Kaos Brazil", price: 95000, category: "brazil", type: "kaos", badge: "Best Seller", imgDepan: "assets/Kaos Brazil/Kaos-Depan.png", imgBelakang: "assets/Kaos Brazil/Kaos-Belakang.png", dateAdded: 1 },
-        { id: 2, name: "Jersey Brazil", price: 120000, category: "brazil", type: "jersey", badge: "", imgDepan: "assets/Jersey Brazil/Jersey-Depan.png", imgBelakang: "assets/Jersey Brazil/Jersey-Belakang.png", dateAdded: 2 },
-        { id: 3, name: "Kaos Prancis", price: 95000, category: "prancis", type: "kaos", badge: "Limited", imgDepan: "assets/Kaos Prancis/Kaos-Depan.png", imgBelakang: "assets/Kaos Prancis/Kaos-Belakang.png", dateAdded: 3 },
-        { id: 4, name: "Jersey Prancis", price: 120000, category: "prancis", type: "jersey", badge: "", imgDepan: "assets/Jersey Prancis/Jersey-Depan.png", imgBelakang: "assets/Jersey Prancis/Jersey-Belakang.png", dateAdded: 4 },
-        { id: 5, name: "Jaket Hoodie Jerman", price: 235000, category: "jerman", type: "jaket", badge: "Premium", imgDepan: "assets/Jaket Jerman/Depan.png", imgBelakang: "assets/Jaket Jerman/Belakang.png", dateAdded: 5 },
-        { id: 6, name: "Jaket Hoodie Belanda", price: 235000, category: "belanda", type: "jaket", badge: "", imgDepan: "assets/Jaket Belanda/Depan.png", imgBelakang: "assets/Jaket Belanda/Belakang.png", dateAdded: 6 }
+        {
+            id: 1,
+            name: "Jersey Brazil Custom Edisi Fantasy",
+            price: 120000,
+            category: "fantasy",
+            type: "Jersey Fantasy",
+            badge: "Terlaris",
+            imgDepan: "assets/Jersey Brazil/Jersey-Depan.png",
+            imgBelakang: "assets/Jersey Brazil/Jersey-Belakang.png",
+            bahan: "Drifit Micro Polyester",
+            deskripsi: "Jersey Brazil Edisi Fantasy dengan kombinasi warna hijau-kuning cerah. Diproduksi dengan teknik Full Printing Sublimasi anti luntur & kain Drifit menyerap keringat.",
+            dateAdded: 6
+        },
+        {
+            id: 2,
+            name: "Jersey Prancis Custom Edisi Kompetisi",
+            price: 120000,
+            category: "fantasy",
+            type: "Jersey Fantasy",
+            badge: "Edisi Biru",
+            imgDepan: "assets/Jersey Prancis/Jersey-Depan.png",
+            imgBelakang: "assets/Jersey Prancis/Jersey-Belakang.png",
+            bahan: "Drifit Micro Polyester",
+            deskripsi: "Jersey Edisi Biru Prancis khas kompetisi. Bahan adem, sangat ringan, dan dikerjakan dengan standar jahitan rantai distro Bandung yang rapi.",
+            dateAdded: 5
+        },
+        {
+            id: 3,
+            name: "Kaos Brazil Sublimation Casual",
+            price: 95000,
+            category: "sport",
+            type: "Kaos Sport",
+            badge: "Casual Fit",
+            imgDepan: "assets/Kaos Brazil/Kaos-Depan.png",
+            imgBelakang: "assets/Kaos Brazil/Kaos-Belakang.png",
+            bahan: "Drifit Micro Polyester",
+            deskripsi: "Kaos kasual bertema olahraga dengan motif sublimasi tajam. Sangat nyaman untuk aktivitas harian maupun olahraga santai.",
+            dateAdded: 4
+        },
+        {
+            id: 4,
+            name: "Kaos Prancis Sublimation Sport",
+            price: 95000,
+            category: "sport",
+            type: "Kaos Sport",
+            badge: "Best Seller",
+            imgDepan: "assets/Kaos Prancis/Kaos-Depan.png",
+            imgBelakang: "assets/Kaos Prancis/Kaos-Belakang.png",
+            bahan: "Drifit Micro Polyester",
+            deskripsi: "Kaos olahraga bermotif bendera Prancis. Tinta sublimasi meresap rapat ke serat kain sehingga warna tidak akan memudar.",
+            dateAdded: 3
+        },
+        {
+            id: 5,
+            name: "Jaket Hoodie Jerman Sublimation",
+            price: 235000,
+            category: "jaket_kaos",
+            type: "Jaket Sublim",
+            badge: "Premium",
+            imgDepan: "assets/Jaket Jerman/Depan.png",
+            imgBelakang: "assets/Jaket Jerman/Belakang.png",
+            bahan: "Poly-Cotton & Fleece Sublim",
+            deskripsi: "Jaket Hoodie Jerman dengan kombinasi warna elegan. Dilengkapi tudung/hoodie, saku depan, dan zipper berkualitas tinggi.",
+            dateAdded: 2
+        },
+        {
+            id: 6,
+            name: "Jaket Hoodie Belanda Orange Edition",
+            price: 235000,
+            category: "jaket_kaos",
+            type: "Jaket Sublim",
+            badge: "Edisi Khusus",
+            imgDepan: "assets/Jaket Belanda/Depan.png",
+            imgBelakang: "assets/Jaket Belanda/Belakang.png",
+            bahan: "Poly-Cotton & Fleece Sublim",
+            deskripsi: "Jaket Hoodie Belanda ikonik berwarna oranye. Nyaman dipakai saat berolahraga malam maupun hang out.",
+            dateAdded: 1
+        }
     ];
 
     const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
 
-    // --- 4. RENDER ENGINE & FILTERING ---
+    // --- 2. RENDER KATALOG & FILTER ENGINE ---
     const productGrid = document.getElementById('product-grid');
     const filterChips = document.querySelectorAll('.filter-chip');
     const searchInput = document.getElementById('search-input');
@@ -59,11 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentSort = 'terbaru';
 
     function renderProducts() {
+        if (!productGrid) return;
         productGrid.innerHTML = '';
         
         let filtered = products.filter(p => {
-            const matchCat = currentCategory === 'semua' || p.type === currentCategory;
-            const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+            const matchCat = currentCategory === 'semua' || p.category === currentCategory || (currentCategory === 'kaos' && p.type.toLowerCase().includes('kaos')) || (currentCategory === 'jersey' && p.type.toLowerCase().includes('jersey')) || (currentCategory === 'jaket' && p.type.toLowerCase().includes('jaket'));
+            const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.type.toLowerCase().includes(searchQuery.toLowerCase());
             return matchCat && matchSearch;
         });
 
@@ -71,40 +113,52 @@ document.addEventListener("DOMContentLoaded", () => {
         if (currentSort === 'tertinggi') filtered.sort((a, b) => b.price - a.price);
         if (currentSort === 'terbaru') filtered.sort((a, b) => b.dateAdded - a.dateAdded);
 
-        if(filtered.length === 0) {
-            productGrid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-10">Produk tidak ditemukan.</p>`;
+        if (filtered.length === 0) {
+            productGrid.innerHTML = `
+                <div class="col-span-full text-center text-slate-500 py-12 bg-white rounded-2xl border border-slate-200">
+                    <i class="fas fa-tshirt text-4xl text-slate-300 mb-3 block"></i>
+                    <p class="font-bold text-slate-800">Produk tidak ditemukan.</p>
+                    <p class="text-xs text-slate-500 mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
+                </div>
+            `;
             return;
         }
 
         filtered.forEach(p => {
-            const badgeHtml = p.badge ? `<span class="absolute top-4 left-4 z-30 px-3 py-1 bg-brand text-black text-[10px] font-extrabold rounded-full uppercase tracking-wider shadow-lg">${p.badge}</span>` : '';
+            const badgeHtml = p.badge ? `<span class="absolute top-4 left-4 z-20 px-3 py-1 bg-lime-300 text-slate-950 text-[10px] font-black rounded-full uppercase tracking-wider shadow-xs">${p.badge}</span>` : '';
             
             const card = document.createElement('div');
-            card.className = `product-card group animate-fade-scale`;
+            card.className = `product-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group`;
             card.innerHTML = `
-                <div class="card-border-glow bg-white dark:bg-[#111827] rounded-3xl border border-gray-200 dark:border-border overflow-hidden relative">
+                <div class="bg-slate-50 h-72 relative overflow-hidden p-6 flex items-center justify-center cursor-pointer border-b border-slate-100" onclick="openQuickView(${p.id})">
                     ${badgeHtml}
-                    <button class="absolute top-4 right-4 z-30 p-2 text-gray-400 hover:text-danger bg-white/50 dark:bg-black/50 backdrop-blur-md rounded-full transition-colors">
-                        <i class="fas fa-heart"></i>
-                    </button>
                     
-                    <div class="bg-gray-50 dark:bg-black/20 h-72 relative overflow-hidden p-6 flex items-center justify-center cursor-pointer" onclick="openQuickView(${p.id})">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
-                        <img src="${p.imgBelakang}" class="absolute w-full h-full object-contain p-6 transform group-hover:scale-110 transition-all duration-700 drop-shadow-xl" onerror="this.src='https://via.placeholder.com/400x500?text=Belakang';">
-                        <img src="${p.imgDepan}" class="absolute w-full h-full object-contain p-6 transition-opacity duration-500 opacity-100 group-hover:opacity-0 drop-shadow-xl" onerror="this.src='https://via.placeholder.com/400x500?text=Depan';">
-                        
-                        <div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <span class="bg-white text-black font-bold px-6 py-2 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-xl">Quick View</span>
-                        </div>
+                    <img src="${p.imgDepan}" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500 filter drop-shadow-xs" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x500?text=TwoSeasons+Apparel';">
+                    
+                    <div class="absolute inset-0 bg-slate-900/20 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
+                        <span class="bg-white text-slate-900 font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                            <i class="fas fa-eye mr-1.5 text-emerald-700"></i> Pratinjau Cepat
+                        </span>
                     </div>
-                    
-                    <div class="p-6 relative z-20 bg-white dark:bg-card backdrop-blur-md">
-                        <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400 tracking-widest uppercase mb-1 block">${p.type} Printing</span>
-                        <h3 class="text-card font-bold text-gray-900 dark:text-white truncate">${p.name}</h3>
-                        <p class="text-xl font-extrabold text-brand mt-2">${formatRupiah(p.price)}</p>
-                        
-                        <button onclick="addToCart(${p.id})" class="btn-beli w-full mt-6 bg-gray-100 dark:bg-white/10 hover:bg-brand hover:text-black text-gray-900 dark:text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
-                            <i class="fas fa-shopping-cart text-sm"></i> Tambah
+                </div>
+                
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">${p.type}</span>
+                            <a href="#table-spek" class="text-[11px] font-bold text-emerald-800 hover:underline">Tautan > Bahan</a>
+                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900 leading-snug line-clamp-1 mb-1">${p.name}</h3>
+                        <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${p.deskripsi}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block">Harga Pas</span>
+                            <span class="text-lg font-black text-emerald-800">${formatRupiah(p.price)}</span>
+                        </div>
+                        <button onclick="addToCart(${p.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl transition-all shadow-xs flex items-center gap-1.5 active:scale-95">
+                            <i class="fas fa-shopping-bag text-xs"></i> Tambah
                         </button>
                     </div>
                 </div>
@@ -113,52 +167,53 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Event Listeners for Filters
-    filterChips.forEach(chip => {
-        chip.addEventListener('click', (e) => {
-            filterChips.forEach(c => c.classList.remove('active'));
-            e.target.classList.add('active');
-            currentCategory = e.target.dataset.filter;
+    if (filterChips) {
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', (e) => {
+                filterChips.forEach(c => c.classList.remove('active'));
+                e.target.classList.add('active');
+                currentCategory = e.target.dataset.filter;
+                renderProducts();
+            });
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
             renderProducts();
         });
-    });
+    }
 
-    searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderProducts();
-    });
-
-    sortSelect.addEventListener('change', (e) => {
-        currentSort = e.target.value;
-        renderProducts();
-    });
+    if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderProducts();
+        });
+    }
 
     renderProducts(); // Initial Render
 
-    // --- 5. TOAST NOTIFICATION ---
+    // --- 3. TOAST NOTIFICATION LOGIC ---
     const toastContainer = document.getElementById('toast-container');
-    window.showToast = (msg, icon = 'fa-check') => {
+    window.showToast = (msg, icon = 'fa-check-circle') => {
+        if (!toastContainer) return;
         const toast = document.createElement('div');
-        toast.className = `glass-panel bg-white dark:bg-[#0B0F12] border border-gray-200 dark:border-border rounded-xl shadow-2xl overflow-hidden toast-slide w-80`;
+        toast.className = `bg-slate-900 text-white border border-slate-800 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold max-w-sm toast-slide`;
         toast.innerHTML = `
-            <div class="px-5 py-4 flex items-center gap-3">
-                <div class="bg-brand text-black rounded-full p-1.5 w-6 h-6 flex items-center justify-center shrink-0">
-                    <i class="fas ${icon} text-xs"></i>
-                </div>
-                <div>
-                    <p class="text-sm font-bold text-gray-900 dark:text-white">${msg}</p>
-                </div>
+            <div class="w-6 h-6 rounded-full bg-lime-400 text-slate-950 flex items-center justify-center shrink-0">
+                <i class="fas ${icon} text-xs"></i>
             </div>
-            <div class="h-1 bg-brand toast-progress"></div>
+            <p class="leading-snug">${msg}</p>
         `;
         toastContainer.appendChild(toast);
         setTimeout(() => {
             toast.classList.add('toast-fade-out');
-            setTimeout(() => toast.remove(), 300);
+            setTimeout(() => toast.remove(), 250);
         }, 3000);
-    }
+    };
 
-    // --- 6. CART LOGIC (Drawer & Functions) ---
+    // --- 4. CART & DRAWER LOGIC ---
     let cart = [];
     const cartCount = document.getElementById('cart-count');
     const cartDrawer = document.getElementById('cart-drawer');
@@ -168,41 +223,45 @@ document.addEventListener("DOMContentLoaded", () => {
     const checkoutBtn = document.getElementById('checkout-btn');
 
     function toggleCart() {
-        const isOpen = !cartDrawer.classList.contains('translate-x-full');
-        if (isOpen) {
-            cartDrawer.classList.add('translate-x-full');
-            cartOverlay.classList.add('opacity-0');
-            setTimeout(() => cartOverlay.classList.add('hidden'), 300);
-        } else {
+        if (!cartDrawer || !cartOverlay) return;
+        const isHidden = cartDrawer.classList.contains('translate-x-full');
+        if (isHidden) {
             cartOverlay.classList.remove('hidden');
-            void cartOverlay.offsetWidth;
-            cartOverlay.classList.remove('opacity-0');
+            setTimeout(() => cartOverlay.classList.remove('opacity-0'), 10);
             cartDrawer.classList.remove('translate-x-full');
+        } else {
+            cartOverlay.classList.add('opacity-0');
+            cartDrawer.classList.add('translate-x-full');
+            setTimeout(() => cartOverlay.classList.add('hidden'), 300);
         }
     }
 
-    document.getElementById('cart-btn').addEventListener('click', toggleCart);
-    document.getElementById('close-cart').addEventListener('click', toggleCart);
-    cartOverlay.addEventListener('click', toggleCart);
+    const cartBtn = document.getElementById('cart-btn');
+    const closeCartBtn = document.getElementById('close-cart');
+    if (cartBtn) cartBtn.addEventListener('click', toggleCart);
+    if (closeCartBtn) closeCartBtn.addEventListener('click', toggleCart);
+    if (cartOverlay) cartOverlay.addEventListener('click', toggleCart);
 
     function updateCartUI() {
         const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
         
-        if (totalQty > 0) {
+        if (cartCount) {
             cartCount.innerText = totalQty;
-            cartCount.classList.remove('scale-0');
-            cartCount.classList.remove('animate-bounce');
-            void cartCount.offsetWidth;
-            cartCount.classList.add('animate-bounce');
-        } else {
-            cartCount.classList.add('scale-0');
+            if (totalQty > 0) {
+                cartCount.classList.remove('scale-0');
+            } else {
+                cartCount.classList.add('scale-0');
+            }
         }
+
+        if (!cartItemsContainer || !cartTotalEl || !checkoutBtn) return;
 
         if (cart.length === 0) {
             cartItemsContainer.innerHTML = `
-                <div class="h-full flex flex-col items-center justify-center text-gray-400 opacity-50">
-                    <i class="fas fa-shopping-bag text-5xl mb-4"></i>
-                    <p>Keranjang kosong</p>
+                <div class="h-full flex flex-col items-center justify-center text-slate-400 py-12 text-center">
+                    <i class="fas fa-shopping-bag text-4xl mb-3 text-slate-300"></i>
+                    <p class="font-bold text-slate-700">Keranjang masih kosong</p>
+                    <p class="text-xs text-slate-500 mt-1">Pilih jersey dari katalog untuk menambahkan.</p>
                 </div>
             `;
             cartTotalEl.innerText = "Rp 0";
@@ -216,19 +275,19 @@ document.addEventListener("DOMContentLoaded", () => {
             const sub = item.price * item.qty;
             total += sub;
             html += `
-                <div class="flex gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-border">
-                    <div class="w-20 h-20 bg-white dark:bg-black/50 rounded-xl p-2 shrink-0 border border-gray-200 dark:border-border">
+                <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 items-center">
+                    <div class="w-16 h-16 bg-white rounded-xl p-1 shrink-0 border border-slate-200 flex items-center justify-center">
                         <img src="${item.imgDepan}" class="w-full h-full object-contain">
                     </div>
-                    <div class="flex-grow">
-                        <h4 class="font-bold text-sm text-gray-900 dark:text-white leading-tight">${item.name}</h4>
-                        <p class="text-xs text-gray-500 mb-2">Size: <strong class="text-brand">${item.size}</strong></p>
+                    <div class="flex-grow min-w-0">
+                        <h4 class="font-extrabold text-xs text-slate-900 truncate">${item.name}</h4>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Ukuran: <strong class="text-slate-900 font-extrabold">${item.size}</strong></p>
                         <div class="flex justify-between items-center mt-2">
-                            <p class="text-sm font-extrabold text-gray-900 dark:text-white">${formatRupiah(item.price)}</p>
-                            <div class="flex items-center gap-3 bg-white dark:bg-black/50 rounded-lg p-1 border border-gray-200 dark:border-border">
-                                <button onclick="updateQty(${index}, -1)" class="w-6 h-6 hover:text-brand text-gray-500"><i class="fas fa-minus text-[10px]"></i></button>
-                                <span class="text-xs font-bold w-4 text-center text-gray-900 dark:text-white">${item.qty}</span>
-                                <button onclick="updateQty(${index}, 1)" class="w-6 h-6 hover:text-brand text-gray-500"><i class="fas fa-plus text-[10px]"></i></button>
+                            <p class="text-xs font-black text-emerald-800">${formatRupiah(item.price)}</p>
+                            <div class="flex items-center gap-2 bg-white rounded-lg p-1 border border-slate-300">
+                                <button onclick="updateQty(${index}, -1)" class="w-5 h-5 text-slate-600 hover:text-slate-900 flex items-center justify-center"><i class="fas fa-minus text-[10px]"></i></button>
+                                <span class="text-xs font-black w-4 text-center text-slate-900">${item.qty}</span>
+                                <button onclick="updateQty(${index}, 1)" class="w-5 h-5 text-slate-600 hover:text-slate-900 flex items-center justify-center"><i class="fas fa-plus text-[10px]"></i></button>
                             </div>
                         </div>
                     </div>
@@ -240,18 +299,19 @@ document.addEventListener("DOMContentLoaded", () => {
         checkoutBtn.disabled = false;
     }
 
-    window.addToCart = (id, size = 'M') => {
+    window.addToCart = (id, size = 'M', qty = 1) => {
         const product = products.find(p => p.id === id);
-        const index = cart.findIndex(i => i.id === id && i.size === size);
+        if (!product) return;
         
+        const index = cart.findIndex(i => i.id === id && i.size === size);
         if (index > -1) {
-            cart[index].qty++;
+            cart[index].qty += qty;
         } else {
-            cart.push({ ...product, qty: 1, size });
+            cart.push({ ...product, qty: qty, size });
         }
         
         updateCartUI();
-        showToast(`✓ Berhasil ditambahkan`);
+        showToast(`✓ ${product.name} (Ukuran ${size}) ditambahkan ke keranjang.`);
     };
 
     window.updateQty = (index, delta) => {
@@ -260,40 +320,56 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCartUI();
     };
 
-    // --- 7. QUICK VIEW MODAL LOGIC ---
+    // --- 5. QUICK VIEW MODAL LOGIC ---
     const modal = document.getElementById('quick-view-modal');
     const modalBackdrop = document.getElementById('modal-backdrop');
     const modalContent = document.getElementById('modal-content');
     let currentModalProduct = null;
     let selectedSize = 'M';
+    let currentModalQty = 1;
 
     window.openQuickView = (id) => {
         currentModalProduct = products.find(p => p.id === id);
+        if (!currentModalProduct || !modal) return;
         
-        document.getElementById('modal-title').innerText = currentModalProduct.name;
-        document.getElementById('modal-price').innerText = formatRupiah(currentModalProduct.price);
-        document.getElementById('modal-badge').innerText = currentModalProduct.type + ' Printing';
-        document.getElementById('modal-img').src = currentModalProduct.imgDepan;
+        selectedSize = 'M';
+        currentModalQty = 1;
+
+        const titleEl = document.getElementById('modal-title');
+        const priceEl = document.getElementById('modal-price');
+        const badgeEl = document.getElementById('modal-badge');
+        const imgEl = document.getElementById('modal-img');
+        const descEl = document.getElementById('modal-desc');
+        const bahanEl = document.getElementById('modal-bahan');
+
+        if (titleEl) titleEl.innerText = currentModalProduct.name;
+        if (priceEl) priceEl.innerText = formatRupiah(currentModalProduct.price);
+        if (badgeEl) badgeEl.innerText = currentModalProduct.type;
+        if (imgEl) imgEl.src = currentModalProduct.imgDepan;
+        if (descEl) descEl.innerText = currentModalProduct.deskripsi;
+        if (bahanEl) bahanEl.innerText = currentModalProduct.bahan;
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');
         setTimeout(() => {
-            modalBackdrop.classList.remove('opacity-0');
-            modalContent.classList.remove('scale-95', 'opacity-0');
+            if (modalBackdrop) modalBackdrop.classList.remove('opacity-0');
+            if (modalContent) modalContent.classList.remove('scale-95', 'opacity-0');
         }, 10);
     };
 
     const closeQuickView = () => {
+        if (!modal || !modalBackdrop || !modalContent) return;
         modalBackdrop.classList.add('opacity-0');
         modalContent.classList.add('scale-95', 'opacity-0');
         setTimeout(() => {
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }, 300);
+        }, 200);
     };
 
-    document.getElementById('close-modal').addEventListener('click', closeQuickView);
-    modalBackdrop.addEventListener('click', closeQuickView);
+    const closeModalBtn = document.getElementById('close-modal');
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeQuickView);
+    if (modalBackdrop) modalBackdrop.addEventListener('click', closeQuickView);
 
     const sizeBtns = document.querySelectorAll('.size-btn');
     sizeBtns.forEach(btn => {
@@ -304,105 +380,39 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    document.getElementById('modal-add-cart').addEventListener('click', () => {
-        if (currentModalProduct) {
-            addToCart(currentModalProduct.id, selectedSize);
-            closeQuickView();
-        }
-    });
-
-    // --- 8. WHATSAPP CHECKOUT LOGIC ---
-    checkoutBtn.addEventListener('click', () => {
-        if (cart.length === 0) return;
-        
-        let text = `Halo TWOSEASONS.\n\nSaya ingin memesan:\n\n`;
-        let total = 0;
-        
-        cart.forEach(item => {
-            const sub = item.price * item.qty;
-            total += sub;
-            text += `▪ *${item.name}*\n  Ukuran: ${item.size}\n  Jumlah: ${item.qty}x\n  Subtotal: ${formatRupiah(sub)}\n\n`;
+    const modalAddCartBtn = document.getElementById('modal-add-cart');
+    if (modalAddCartBtn) {
+        modalAddCartBtn.addEventListener('click', () => {
+            if (currentModalProduct) {
+                addToCart(currentModalProduct.id, selectedSize, currentModalQty);
+                closeQuickView();
+            }
         });
-        
-        text += `*Total Pembayaran: ${formatRupiah(total)}*\n\nData Pengiriman:\nNama:\nAlamat:\n\nTerima kasih.`;
-        
-        showToast("Membuka WhatsApp...", "fa-brands fa-whatsapp");
-        
-        setTimeout(() => {
-            const waNumber = "62881022802424"; // Nomor WhatsApp yang disamakan di seluruh web!
-            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, '_blank');
-        }, 1000);
-    });
+    }
 
-    // --- 9. INTERACTIVE VIEW SYSTEM (GAME MENU TABS) ---
-    const views = {
-        menu: document.getElementById('view-menu'),
-        produk: document.getElementById('view-produk'),
-        tentang: document.getElementById('view-tentang'),
-        kontak: document.getElementById('view-kontak')
-    };
-    
-    const navLinks = document.querySelectorAll('.nav-link');
-    const loaderScreen = document.getElementById('global-loader');
-    const loaderProgress = document.getElementById('loader-progress');
-
-    // Animasi Loading Awal Saat Website Pertama Kali Dibuka
-    setTimeout(() => {
-        if (loaderProgress) loaderProgress.style.width = "100%";
-        setTimeout(() => {
-            loaderScreen.classList.add('opacity-0', 'pointer-events-none');
-        }, 1000);
-    }, 200);
-
-    // Fungsi Utama Switcher View dengan Transisi Loading Game
-    window.switchView = (targetViewId) => {
-        if (!views[targetViewId]) return;
-
-        // Reset progress bar loader & munculkan layar hitam loading
-        if (loaderProgress) loaderProgress.style.width = "0%";
-        loaderScreen.classList.remove('opacity-0', 'pointer-events-none');
-
-        // Mengisi progress bar (Efek Simulasi Fast Loading)
-        setTimeout(() => {
-            if (loaderProgress) loaderProgress.style.width = "100%";
-        }, 100);
-
-        // Setelah Loading Selesai, pindahkan View konten secara instan di latar belakang
-        setTimeout(() => {
-            Object.keys(views).forEach(key => {
-                if (key === targetViewId) {
-                    views[key].classList.remove('hidden');
-                } else {
-                    views[key].classList.add('hidden');
-                }
+    // --- 6. CHECKOUT VIA WHATSAPP ---
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            
+            let text = `Halo TWOSEASONS APPAREL BANDUNG,\n\nSaya ingin memesan jersey / apparel custom berikut:\n\n`;
+            let total = 0;
+            
+            cart.forEach((item, idx) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                text += `${idx + 1}. *${item.name}*\n   - Ukuran: ${item.size}\n   - Jumlah: ${item.qty} Pcs\n   - Subtotal: ${formatRupiah(sub)}\n\n`;
             });
-
-            // Perbarui visual status Navigasi Bar
-            navLinks.forEach(link => {
-                const viewAttr = link.getAttribute('data-view');
-                if (viewAttr === targetViewId) {
-                    link.className = "nav-link text-brand dark:text-brand font-extrabold px-4 py-2 rounded-full transition-colors text-sm";
-                } else {
-                    link.className = "nav-link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white font-medium px-4 py-2 rounded-full transition-colors text-sm";
-                }
-            });
-
-            // Sembunyikan kembali layar loader
+            
+            text += `*TOTAL PEMBAYARAN: ${formatRupiah(total)}*\n\nData Pengiriman:\nNama:\nNomor HP/WA:\nAlamat Lengkap:\nCatatan Sablon/Nomor Punggung (jika ada):\n\nTerima kasih.`;
+            
+            showToast("Membuka WhatsApp...", "fa-brands fa-whatsapp");
+            
             setTimeout(() => {
-                loaderScreen.classList.add('opacity-0', 'pointer-events-none');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 300);
-
-        }, 900); // Kecepatan total transisi screen (900ms)
-    };
-
-    // Pasangkan trigger pemindah View pada Navbar Link
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetView = link.getAttribute('data-view');
-            switchView(targetView);
+                const waNumber = "62881022802424";
+                window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, '_blank');
+            }, 800);
         });
-    });
+    }
 
 });
